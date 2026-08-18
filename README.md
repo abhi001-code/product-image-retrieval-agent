@@ -40,8 +40,8 @@ Every candidate image evaluated by the agent must pass all 4 production-grade co
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/abhi001-code/product-image-agent.git
-cd product-image-agent
+git clone https://github.com/abhi001-code/product-image-retrieval-agent.git
+cd product-image-retrieval-agent
 ```
 
 ### 2. Install Dependencies
