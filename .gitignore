@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caches and Environments
+.pytest_cache/
+venv/
+.venv/
+env/
+ENV/
+
+# Chrome profiles and browser automation temp files
+.chrome-profile/
+*.log
+screenshot*.png
+browser_step*.png
+
+# OS generated files
+.DS_Store
+Thumbs.db

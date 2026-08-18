@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionAgent — Autonomous Product Image Retrieval & Curation</title>
+  <meta name="description" content="AI Agent that retrieves and filters exactly 3 high-resolution, multi-perspective product images meeting strict constraints (no duplicates, >=1000x1000px, no watermarks, no PII).">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="glow-bg-top"></div>
+  <div class="glow-bg-bottom"></div>
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-cube"></i>
+        </div>
+        <div class="brand-info">
+          <span class="brand-name">Vision<span class="highlight">Agent</span></span>
+          <span class="brand-tag">Autonomous Image Curation Engine</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="studio-tab" id="tab-btn-studio">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Agent Studio
+        </button>
+        <button class="nav-tab" data-tab="inspector-tab" id="tab-btn-inspector">
+          <i class="fa-solid fa-microscope"></i> Single-Image Diagnostic
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span class="status-text">Agent Engine Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- TAB 1: AGENT STUDIO -->
+    <section id="studio-tab" class="tab-panel active">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <div class="hero-badge">
+          <i class="fa-solid fa-shield-halved"></i> 4-Constraint Strict Verification Engine
+        </div>
+        <h1 class="hero-title">Multi-Perspective Product Image Retrieval Agent</h1>
+        <p class="hero-subtitle">
+          Input any product name, model number, and key specs. The autonomous agent searches, inspects, and delivers 
+          <strong>3 high-definition, multi-angle images</strong> with verified resolutions and source URLs.
+        </p>
+
+        <!-- Constraints Pill Grid -->
+        <div class="constraints-bar">
+          <div class="constraint-chip">
+            <i class="fa-solid fa-clone text-accent-1"></i>
+            <span><strong>Constraint 1:</strong> No Duplicate Angles (dHash Verified)</span>
+          </div>
+          <div class="constraint-chip">
+            <i class="fa-solid fa-expand text-accent-2"></i>
+            <span><strong>Constraint 2:</strong> Min. 1000 × 1000 px Resolution</span>
+          </div>
+          <div class="constraint-chip">
+            <i class="fa-solid fa-droplet-slash text-accent-3"></i>
+            <span><strong>Constraint 3:</strong> No Visible Watermarks</span>
+          </div>
+          <div class="constraint-chip">
+            <i class="fa-solid fa-user-shield text-accent-4"></i>
+            <span><strong>Constraint 4:</strong> Zero Personal Info / Faces</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Studio Card -->
+      <div class="studio-card">
+        <div class="studio-card-header">
+          <div class="card-title-group">
+            <i class="fa-solid fa-sliders"></i>
+            <h2>Product Input Specification</h2>
+          </div>
+          <div class="preset-label">Quick Test Presets:</div>
+        </div>
+
+        <!-- Quick Preset Buttons -->
+        <div class="preset-chips-container" id="preset-container">
+          <button class="preset-btn" data-preset="0">
+            <i class="fa-solid fa-headphones"></i> Sony WH-1000XM5
+          </button>
+          <button class="preset-btn" data-preset="1">
+            <i class="fa-solid fa-mobile-screen"></i> iPhone 16 Pro Max
+          </button>
+          <button class="preset-btn" data-preset="2">
+            <i class="fa-solid fa-laptop"></i> MacBook Pro 16" M3
+          </button>
+          <button class="preset-btn" data-preset="3">
+            <i class="fa-solid fa-camera"></i> Sony Alpha A7 IV
+          </button>
+          <button class="preset-btn" data-preset="4">
+            <i class="fa-solid fa-chair"></i> Herman Miller Aeron
+          </button>
+          <button class="preset-btn" data-preset="5">
+            <i class="fa-solid fa-helicopter"></i> DJI Mini 4 Pro
+          </button>
+          <button class="preset-btn" data-preset="6">
+            <i class="fa-solid fa-shoe-prints"></i> Air Jordan 1 OG
+          </button>
+        </div>
+
+        <!-- Input Form -->
+        <form id="agent-search-form" class="agent-form">
+          <div class="form-grid">
+            <div class="input-group">
+              <label for="product-name">
+                <i class="fa-solid fa-tag"></i> Product Name <span class="required">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="product-name" 
+                name="product_name" 
+                placeholder="e.g., Sony WH-1000XM5 Wireless Headphones" 
+                required
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="input-group">
+              <label for="model-number">
+                <i class="fa-solid fa-barcode"></i> Model Number / SKU
+              </label>
+              <input 
+                type="text" 
+                id="model-number" 
+                name="model_number" 
+                placeholder="e.g., WH1000XM5/S or MYW83LL/A"
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="input-group full-width">
+              <label for="key-specs">
+                <i class="fa-solid fa-list-check"></i> Key Specifications & Features
+              </label>
+              <input 
+                type="text" 
+                id="key-specs" 
+                name="key_specs" 
+                placeholder="e.g., Platinum Silver, Over-Ear ANC, 30h battery life, 30mm carbon fiber drivers, USB-C"
+                autocomplete="off"
+              >
+            </div>
+          </div>
+
+          <!-- Advanced Agent Parameters Toggle -->
+          <div class="advanced-settings-accordion">
+            <button type="button" class="accordion-toggle" id="toggle-advanced-btn">
+              <i class="fa-solid fa-gear"></i> Advanced Constraint Parameters
+              <i class="fa-solid fa-chevron-down toggle-arrow"></i>
+            </button>
+            <div class="accordion-body" id="advanced-settings-body">
+              <div class="settings-grid">
+                <div class="setting-item">
+                  <div class="setting-header">
+                    <label for="min-res-slider">Min Resolution Threshold</label>
+                    <span class="setting-value" id="min-res-display">1000 x 1000 px</span>
+                  </div>
+                  <input type="range" id="min-res-slider" min="1000" max="2000" step="100" value="1000">
+                  <span class="setting-desc">Guarantees all 3 outputs meet or exceed this pixel boundary.</span>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-header">
+                    <label>Perceptual Distinctness Mode</label>
+                    <span class="setting-badge">Strict dHash (&gt;12 bits)</span>
+                  </div>
+                  <span class="setting-desc">Rejects visual angles with high structural overlap.</span>
+                </div>
+
+                <div class="setting-item">
+                  <div class="setting-header">
+                    <label>Privacy &amp; Watermark Filter</label>
+                    <span class="setting-badge active-badge">Enforced Active</span>
+                  </div>
+                  <span class="setting-desc">Scans for corner stamps, stock agency overlays, and faces.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="form-actions">
+            <button type="submit" class="submit-agent-btn" id="btn-run-agent">
+              <span class="btn-text"><i class="fa-solid fa-bolt"></i> Execute Agent Retrieval</span>
+              <span class="btn-glow"></span>
+            </button>
+            <button type="button" class="clear-btn" id="btn-clear-form">
+              <i class="fa-solid fa-rotate-left"></i> Reset Form
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Agent Execution Live HUD (Hidden until search started) -->
+      <div class="agent-execution-hud" id="agent-hud" style="display: none;">
+        <div class="hud-header">
+          <div class="hud-title">
+            <span class="spinner-ring"></span>
+            <span>Agent Orchestration Pipeline in Progress...</span>
+          </div>
+          <span class="hud-timer" id="hud-timer">0.0s</span>
+        </div>
+
+        <div class="hud-timeline">
+          <div class="hud-step active" id="step-1">
+            <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+            <div class="step-label">Query Formulation</div>
+          </div>
+          <div class="hud-step-line"></div>
+          <div class="hud-step" id="step-2">
+            <div class="step-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <div class="step-label">Multi-Source Crawl</div>
+          </div>
+          <div class="hud-step-line"></div>
+          <div class="hud-step" id="step-3">
+            <div class="step-icon"><i class="fa-solid fa-ruler-combined"></i></div>
+            <div class="step-label">Resolution Check (≥1000px)</div>
+          </div>
+          <div class="hud-step-line"></div>
+          <div class="hud-step" id="step-4">
+            <div class="step-icon"><i class="fa-solid fa-stamp"></i></div>
+            <div class="step-label">Watermark Scanner</div>
+          </div>
+          <div class="hud-step-line"></div>
+          <div class="hud-step" id="step-5">
+            <div class="step-icon"><i class="fa-solid fa-user-xmark"></i></div>
+            <div class="step-label">Face / PII Filter</div>
+          </div>
+          <div class="hud-step-line"></div>
+          <div class="hud-step" id="step-6">
+            <div class="step-icon"><i class="fa-solid fa-fingerprint"></i></div>
+            <div class="step-label">Perceptual Deduplication</div>
+          </div>
+        </div>
+
+        <div class="hud-terminal" id="hud-terminal-logs">
+          <div class="terminal-line"><span class="term-prefix">[AGENT]</span> Initializing autonomous vision pipeline...</div>
+        </div>
+      </div>
+
+      <!-- Results Display Section -->
+      <div class="results-section" id="results-section" style="display: none;">
+        <div class="results-header">
+          <div class="results-meta">
+            <div class="verified-stamp">
+              <i class="fa-solid fa-circle-check"></i> 3 Vetted Images Output
+            </div>
+            <h2 class="results-product-name" id="results-product-title">Sony WH-1000XM5</h2>
+            <p class="results-model-specs" id="results-product-sub">Model: WH1000XM5/S | Specs: Silver, Over-Ear ANC</p>
+          </div>
+
+          <div class="results-actions">
+            <button class="action-btn" id="btn-export-json">
+              <i class="fa-solid fa-file-code"></i> Export JSON
+            </button>
+            <button class="action-btn" id="btn-copy-all-urls">
+              <i class="fa-solid fa-copy"></i> Copy All URLs
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Prominent Product Cards -->
+        <div class="images-grid" id="images-grid">
+          <!-- Dynamically populated cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SINGLE IMAGE DIAGNOSTIC INSPECTOR -->
+    <section id="inspector-tab" class="tab-panel">
+      <div class="hero-section">
+        <div class="hero-badge">
+          <i class="fa-solid fa-vial-circle-check"></i> Diagnostic Lab
+        </div>
+        <h1 class="hero-title">Image Constraint Analyzer</h1>
+        <p class="hero-subtitle">
+          Test any arbitrary image URL against all 4 production constraints in real time.
+        </p>
+      </div>
+
+      <div class="studio-card">
+        <div class="studio-card-header">
+          <div class="card-title-group">
+            <i class="fa-solid fa-link"></i>
+            <h2>Test Custom Image URL</h2>
+          </div>
+        </div>
+
+        <form id="inspector-form" class="agent-form">
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label for="inspect-image-url">
+                <i class="fa-solid fa-image"></i> Direct Image URL to Test <span class="required">*</span>
+              </label>
+              <input 
+                type="url" 
+                id="inspect-image-url" 
+                placeholder="https://images.unsplash.com/photo-..." 
+                required
+              >
+            </div>
+            <div class="input-group full-width">
+              <label for="inspect-source-url">
+                <i class="fa-solid fa-globe"></i> Source / Context Page URL (Optional)
+              </label>
+              <input 
+                type="url" 
+                id="inspect-source-url" 
+                placeholder="https://example.com/product-page"
+              >
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="submit-agent-btn" id="btn-run-inspect">
+              <span class="btn-text"><i class="fa-solid fa-flask"></i> Run Diagnostic Inspection</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Inspector Results Container -->
+      <div class="inspector-results" id="inspector-results" style="display: none;">
+        <!-- Populated via JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- HD Lightbox & Zoom Modal -->
+  <div class="lightbox-modal" id="lightbox-modal">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close-btn">&times;</button>
+      <div class="lightbox-body">
+        <div class="lightbox-image-wrapper">
+          <img id="lightbox-img" src="" alt="Product Inspection High Definition">
+        </div>
+        <div class="lightbox-sidebar" id="lightbox-sidebar">
+          <!-- Metadata populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- App Script -->
+  <script src="/static/app.js"></script>
+</body>
+</html>
